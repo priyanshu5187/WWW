@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="wi3+dth=device-width, initial-scale=1.0" />
+  <title>ALOK FOOD CORNER — Food that makes you say wow...</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Bebas Neue / Plus Jakarta Sans for bold street-food impact -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0f0e0d',
+              card: '#191715',
+              elevated: '#24211e',
+              gold: '#f59e0b',
+              saffron: '#ea580c',
+              crimson: '#dc2626',
+              cream: '#fef3c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & subtle utility animations */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0e0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #332e29;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receiptPrintArea, #receiptPrintArea * {
+        visibility: visible;
+      }
+      #receiptPrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-stone-100 font-sans antialiased selection:bg-amber-500 selection:text-black overflow-x-hidden">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-stone-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        <!-- Brand Logo & Tagline -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 p-0.5 shadow-md shadow-orange-600/25 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-brand-dark rounded-[14px] flex items-center justify-center relative">
+              <i class="fa-solid fa-fire-flame-curved text-amber-400 text-xl"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-xl sm:text-2xl font-bold tracking-wider text-white uppercase">ALOK FOOD CORNER</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-stone-400 italic -mt-0.5">
+              Food that makes you say <span class="text-red-500 font-semibold not-italic">wow...</span>
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-300">
+          <a href="#menuSection" class="hover:text-amber-400 transition-colors">Full Menu (26)</a>
+          <a href="#specialsBanner" class="hover:text-amber-400 transition-colors">Chef Specials</a>
+          <a href="#infoFooter" class="hover:text-amber-400 transition-colors">Location & Hours</a>
+        </nav>
+
+        <!-- Action Buttons: Owner Mode + Cart Drawer Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="ownerModeToggleBtn"
+            onclick="toggleOwnerModal()"
+            title="Manage Menu & Prices"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-stone-700 bg-brand-card hover:border-amber-500/70 hover:text-amber-400 text-stone-300 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-sliders text-amber-400"></i>
+            <span class="hidden sm:inline">Owner Mode</span>
+          </button>
+
+          <button
+            onclick="openCartDrawer()"
+            class="relative px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-stone-950 font-bold text-xs sm:text-sm shadow-lg shadow-orange-600/25 transition-all flex items-center gap-2 cursor-pointer active:scale-95"
+          >
+            <i class="fa-solid fa-bag-shopping text-base"></i>
+            <span>Order</span>
+            <span id="headerCartBadge" class="ml-0.5 px-2 py-0.5 text-xs font-extrabold rounded-full bg-stone-950 text-amber-400">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-stone-800/80 bg-gradient-to-b from-[#171310] via-brand-dark to-brand-dark">
+    <!-- Decorative glowing orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-orange-600/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute top-12 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live Kitchen • Hot & Fresh Street-Style Chinese
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] uppercase">
+            ALOK FOOD CORNER
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 mt-1">
+              Sizzling Momos, Noodles &amp; Starters
+            </span>
+          </h1>
+
+          <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Craving piping-hot <span class="text-amber-400 font-semibold">Kurkure Paneer Momos</span>, fiery <span class="text-amber-400 font-semibold">Chilli Garlic Chowmein</span>, or crispy <span class="text-amber-400 font-semibold">Honey Chilli Potato</span>? Choose <strong class="text-white">Half</strong> or <strong class="text-white">Full</strong> plates at unbeatable street-food prices starting at just <span class="text-amber-400 font-bold">₹30</span>.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#menuSection" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:brightness-110 text-stone-950 font-extrabold text-sm sm:text-base shadow-xl shadow-orange-600/25 transition-all flex items-center gap-2">
+              <i class="fa-solid fa-utensils"></i>
+              Explore All 26 Dishes
+            </a>
+            <button onclick="quickAddCombo()" class="px-5 py-3.5 rounded-2xl bg-brand-card hover:bg-brand-elevated border border-stone-700 hover:border-amber-500/50 text-stone-100 font-semibold text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-bolt text-amber-400"></i>
+              Add Popular Combo (₹130)
+            </button>
+          </div>
+
+          <!-- Quick Stats / Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+            <div class="p-3 rounded-2xl bg-brand-card/90 border border-stone-800">
+              <div class="text-amber-400 font-display text-xl sm:text-2xl font-bold">26 Dishes</div>
+              <div class="text-xs text-stone-400">100% Pure Veg &amp; Paneer</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-brand-card/90 border border-stone-800">
+              <div class="text-amber-400 font-display text-xl sm:text-2xl font-bold">₹30 Onwards</div>
+              <div class="text-xs text-stone-400">Half &amp; Full Plates</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-brand-card/90 border border-stone-800">
+              <div class="text-emerald-400 font-display text-xl sm:text-2xl font-bold">15 Mins</div>
+              <div class="text-xs text-stone-400">Fresh Wok Prep</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-stone-800 bg-brand-card shadow-2xl p-3">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-stone-900">
+              <img
+                src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=1000&q=85"
+                alt="Steaming Hot Momos & Indo-Chinese Platter at Alok Food Corner"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 'Alok Special Momos Platter', 'momos')"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow">
+                <i class="fa-solid fa-fire mr-1"></i> Bestseller Platter
+              </div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                <div>
+                  <p class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Signature Street Favorite</p>
+                  <h2 class="text-lg sm:text-xl font-bold text-white">Kurkure &amp; Steam Momos</h2>
+                </div>
+                <div class="text-right bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-amber-500/40">
+                  <span class="block text-[10px] text-stone-300 uppercase">Starts at</span>
+                  <span class="text-base font-extrabold text-amber-400">₹30 Half</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini Highlight Strip inside Hero Card -->
+            <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+              <div class="p-2 rounded-xl bg-brand-elevated/80 border border-stone-800/80">
+                <span class="block text-xs font-bold text-white">12 Momos</span>
+                <span class="text-[11px] text-stone-400">Steam, Fried, Kurkure</span>
+              </div>
+              <div class="p-2 rounded-xl bg-brand-elevated/80 border border-stone-800/80">
+                <span class="block text-xs font-bold text-white">4 Noodles &amp; Rice</span>
+                <span class="text-[11px] text-stone-400">Wok-Tossed Fresh</span>
+              </div>
+              <div class="p-2 rounded-xl bg-brand-elevated/80 border border-stone-800/80">
+                <span class="block text-xs font-bold text-white">10 Starters</span>
+                <span class="text-[11px] text-stone-400">Chaap, Chilli Paneer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STICKY FILTER & SEARCH BAR ==================== -->
+  <section id="menuSection" class="py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-widest mb-1">
+            <i class="fa-solid fa-utensils"></i> Complete Digital Menu Card
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
+            Choose Your Plate Size &amp; Order Live
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-400">
+          Toggle <span class="px-2 py-0.5 rounded bg-brand-elevated text-amber-400 font-semibold border border-stone-700">HALF</span> or <span class="px-2 py-0.5 rounded bg-brand-elevated text-amber-400 font-semibold border border-stone-700">FULL</span> on any dish card to see exact prices.
+        </p>
+      </div>
+
+      <!-- Filter Tabs + Search Input -->
+      <div class="bg-brand-card border border-stone-800 rounded-2xl p-3 sm:p-4 mb-8 shadow-xl">
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <!-- Category Filter Pills -->
+          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+            <button
+              onclick="setCategoryFilter('all')"
+              data-cat="all"
+              class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-amber-500 text-stone-950 shadow-md"
+            >
+              All Items <span class="ml-1 opacity-80">(26)</span>
+            </button>
+            <button
+              onclick="setCategoryFilter('Momos')"
+              data-cat="Momos"
+              class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-elevated text-stone-300 hover:text-white border border-stone-700/80"
+            >
+              🥟 Momos <span class="ml-1 opacity-75">(12)</span>
+            </button>
+            <button
+              onclick="setCategoryFilter('Noodles & Rice')"
+              data-cat="Noodles & Rice"
+              class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-elevated text-stone-300 hover:text-white border border-stone-700/80"
+            >
+              🍜 Noodles &amp; Rice <span class="ml-1 opacity-75">(4)</span>
+            </button>
+            <button
+              onclick="setCategoryFilter('Chinese Starters & Snacks')"
+              data-cat="Chinese Starters & Snacks"
+              class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-elevated text-stone-300 hover:text-white border border-stone-700/80"
+            >
+              🌶️ Chinese Starters &amp; Snacks <span class="ml-1 opacity-75">(10)</span>
+            </button>
+          </div>
+
+          <!-- Search Box + Quick Global Portion Switcher -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1 sm:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+              <input
+                id="menuSearchInput"
+                type="text"
+                oninput="handleSearchInput(this.value)"
+                placeholder="Search momos, paneer, chaap..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-brand-dark border border-stone-700 focus:border-amber-500 focus:outline-none text-sm text-white placeholder-stone-500"
+              />
+              <button
+                id="clearSearchBtn"
+                onclick="clearSearch()"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1 cursor-pointer"
+                title="Clear search"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Global Half/Full Quick Toggle -->
+            <div class="flex items-center bg-brand-dark p-1 rounded-xl border border-stone-700 shrink-0">
+              <button
+                onclick="setAllPortions('half')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300 hover:text-amber-400 transition-colors cursor-pointer"
+                title="Switch all cards to Half plate"
+              >
+                All Half
+              </button>
+              <span class="text-stone-700">|</span>
+              <button
+                onclick="setAllPortions('full')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300 hover:text-amber-400 transition-colors cursor-pointer"
+                title="Switch all cards to Full plate"
+              >
+                All Full
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Info & Result Count -->
+      <div class="flex items-center justify-between mb-5 text-xs sm:text-sm text-stone-400">
+        <div id="menuResultsSummary">Showing all <strong class="text-white">26</strong> delicious dishes</div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+            <span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 flex items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            </span>
+            100% Pure Veg Kitchen
+          </span>
+        </div>
+      </div>
+
+      <!-- ==================== MENU CARDS GRID ==================== -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyMenuState" class="hidden text-center py-16 px-4 rounded-3xl bg-brand-card border border-stone-800">
+        <div class="w-16 h-16 rounded-2xl bg-brand-elevated mx-auto flex items-center justify-center text-amber-400 text-2xl mb-4">
+          <i class="fa-solid fa-bowl-food"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-1">No matching dishes found</h3>
+        <p class="text-stone-400 text-sm mb-5">Try searching for "Paneer", "Momos", "Chowmein", "Chaap", or reset your filter.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-sm hover:bg-amber-400 transition-colors cursor-pointer">
+          Show All 26 Dishes
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CHEF SPECIALS & RATE CARD SUMMARY ==================== -->
+  <section id="specialsBanner" class="py-10 border-t border-stone-800/80 bg-[#141210]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-brand-card via-[#221a14] to-brand-card border border-amber-500/30 p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Party &amp; Bulk Orders Welcome
+            </span>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+              Planning a Birthday, College Feast, or Evening Hangout?
+            </h3>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              Every dish at <strong class="text-amber-400">Alok Food Corner</strong> is prepared fresh to order with signature red momo chutney, creamy mayonnaise, and authentic Indo-Chinese spices. Mix and match Half &amp; Full plates right in your cart and generate an instant counter receipt!
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
+            <button onclick="openCartDrawer()" class="w-full py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-receipt"></i>
+              View Order Cart &amp; Receipt
+            </button>
+            <button onclick="toggleOwnerModal()" class="w-full py-3 px-6 rounded-2xl bg-brand-elevated hover:bg-stone-800 border border-stone-700 text-stone-200 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+              Update Menu / Add Dish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="infoFooter" class="bg-black border-t border-stone-800/90 py-12 text-stone-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-stone-950 font-bold">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <span class="font-display text-2xl font-bold text-white tracking-wide">ALOK FOOD CORNER</span>
+          </div>
+          <p class="text-sm text-stone-400 italic mb-3">
+            "Food that makes you say <span class="text-red-500 font-semibold not-italic">wow...</span>"
+          </p>
+          <p class="text-xs text-stone-500 leading-relaxed">
+            Serving fresh steamed, fried, creamy, achari &amp; kurkure momos alongside sizzling Indo-Chinese noodles, rice, and crispy starters.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Menu Categories</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="setCategoryFilter('Momos'); document.getElementById('menuSection').scrollIntoView()" class="hover:text-amber-400 transition-colors cursor-pointer">🥟 Steamed, Fried &amp; Kurkure Momos (12 Items)</button></li>
+            <li><button onclick="setCategoryFilter('Noodles & Rice'); document.getElementById('menuSection').scrollIntoView()" class="hover:text-amber-400 transition-colors cursor-pointer">🍜 Chowmein &amp; Fried Rice (4 Items)</button></li>
+            <li><button onclick="setCategoryFilter('Chinese Starters & Snacks'); document.getElementById('menuSection').scrollIntoView()" class="hover:text-amber-400 transition-colors cursor-pointer">🌶️ Chilli Paneer, Chaap &amp; Manchurian (10 Items)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Kitchen Timings &amp; Service</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i class="fa-regular fa-clock text-amber-400"></i> Daily: 11:30 AM – 11:00 PM</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-amber-400"></i> Dine-In • Quick Takeaway • Local Delivery</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-indian-rupee-sign text-amber-400"></i> Half &amp; Full Plate Options on All 26 Dishes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 ALOK FOOD CORNER. All rights reserved.</p>
+        <p>Freshly Prepared • High-Quality Ingredients • Instant Counter Billing</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING MOBILE CART BAR ==================== -->
+  <div id="floatingMobileCart" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+    <button
+      onclick="openCartDrawer()"
+      class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-stone-950 font-extrabold shadow-2xl shadow-black/80 flex items-center justify-between cursor-pointer"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="mobileCartCount" class="px-2.5 py-0.5 rounded-lg bg-stone-950 text-amber-400 text-xs font-extrabold">0 Items</span>
+        <span class="text-sm">View Your Order</span>
+      </div>
+      <div class="flex items-center gap-2 text-base">
+        <span id="mobileCartTotal">₹0</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER ORDER CART DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-brand-card border-l border-stone-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-stone-800 flex items-center justify-between bg-brand-dark">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">Your Food Order</h3>
+          <p class="text-xs text-stone-400">Alok Food Corner • Live Bill</p>
+        </div>
+      </div>
+      <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-brand-elevated hover:bg-stone-700 text-stone-300 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Checkout Form & Totals -->
+    <div id="cartCheckoutFooter" class="p-5 border-t border-stone-800 bg-brand-dark space-y-4">
+      <!-- Customer Name & Order Type -->
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input
+            id="customerNameInput"
+            type="text"
+            placeholder="Your Name *"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 focus:border-amber-500 focus:outline-none text-xs sm:text-sm text-white placeholder-stone-500"
+          />
+          <select
+            id="orderTypeSelect"
+            class="w-full px-3 py-2.5 rounded-xl bg-brand-card border border-stone-700 focus:border-amber-500 focus:outline-none text-xs sm:text-sm text-white"
+          >
+            <option value="Takeaway / Counter">Takeaway / Counter</option>
+            <option value="Dine-In Table">Dine-In Table</option>
+            <option value="Home Delivery">Home Delivery</option>
+          </select>
+        </div>
+        <input
+          id="customerNoteInput"
+          type="text"
+          placeholder="Table No. / Delivery Address / Spice Note (optional)"
+          class="w-full px-3.5 py-2 rounded-xl bg-brand-card border border-stone-700 focus:border-amber-500 focus:outline-none text-xs text-white placeholder-stone-500"
+        />
+      </div>
+
+      <!-- Subtotal & Grand Total -->
+      <div class="space-y-1.5 pt-1 text-sm">
+        <div class="flex justify-between text-stone-400">
+          <span>Items Subtotal</span>
+          <span id="cartSubtotalText">₹0</span>
+        </div>
+        <div class="flex justify-between text-stone-400 text-xs">
+          <span>Packing &amp; Chutney</span>
+          <span class="text-emerald-400 font-semibold">FREE</span>
+        </div>
+        <div class="flex justify-between text-white font-extrabold text-lg pt-2 border-t border-stone-800">
+          <span>Total Payable</span>
+          <span id="cartTotalText" class="text-amber-400">₹0</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button
+          onclick="clearCart()"
+          class="px-3.5 py-3 rounded-xl bg-brand-elevated hover:bg-red-950/60 hover:text-red-400 border border-stone-700 text-stone-400 text-xs font-bold transition-colors cursor-pointer"
+          title="Clear Cart"
+        >
+          Clear
+        </button>
+        <button
+          onclick="placeOrderAndGenerateReceipt()"
+          class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:brightness-110 text-stone-950 font-extrabold text-sm shadow-lg shadow-orange-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-receipt"></i>
+          Place Order &amp; Get Receipt
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== PRINTABLE / DOWNLOADABLE RECEIPT MODAL ==================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-white text-stone-900 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-stone-200 animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Top Controls -->
+      <div class="bg-stone-900 text-white px-5 py-3.5 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+          <i class="fa-solid fa-circle-check text-emerald-400"></i> Order Confirmed!
+        </span>
+        <button onclick="closeReceiptModal()" class="text-stone-400 hover:text-white p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Printable Receipt Body -->
+      <div id="receiptPrintArea" class="p-6 space-y-4 font-mono text-xs sm:text-sm">
+        <div class="text-center border-b-2 border-dashed border-stone-300 pb-4">
+          <h2 class="font-display text-2xl font-bold tracking-wider text-stone-950">ALOK FOOD CORNER</h2>
+          <p class="text-xs text-stone-600 italic">"Food that makes you say wow..."</p>
+          <p class="text-[11px] text-stone-500 mt-1">Fresh Momos • Noodles • Indo-Chinese Starters</p>
+        </div>
+
+        <div class="flex justify-between text-xs text-stone-600 border-b border-dashed border-stone-300 pb-3">
+          <div>
+            <p><strong class="text-stone-900">Order #:</strong> <span id="receiptOrderId">AFC-101</span></p>
+            <p><strong class="text-stone-900">Customer:</strong> <span id="receiptCustomerName">Guest</span></p>
+          </div>
+          <div class="text-right">
+            <p id="receiptDateTime">12/08/2026</p>
+            <p><strong class="text-stone-900">Type:</strong> <span id="receiptOrderType">Takeaway</span></p>
+          </div>
+        </div>
+
+        <div id="receiptNoteRow" class="hidden text-xs bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-stone-700">
+          <strong>Note:</strong> <span id="receiptNoteText"></span>
+        </div>
+
+        <!-- Line Items -->
+        <div>
+          <div class="flex justify-between font-bold text-xs text-stone-500 uppercase pb-1.5 border-b border-stone-200">
+            <span>Dish (Plate)</span>
+            <span>Qty × Rate = Amt</span>
+          </div>
+          <div id="receiptItemsList" class="divide-y divide-stone-100 py-1">
+            <!-- Injected items -->
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div class="border-t-2 border-dashed border-stone-300 pt-3 space-y-1">
+          <div class="flex justify-between text-xs text-stone-600">
+            <span>Red Chilli Chutney &amp; Mayo</span>
+            <span>INCLUDED</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-stone-950 pt-1">
+            <span>GRAND TOTAL</span>
+            <span id="receiptGrandTotal">₹0</span>
+          </div>
+        </div>
+
+        <div class="text-center text-[11px] text-stone-500 pt-2 border-t border-stone-200">
+          Thank you for ordering at ALOK FOOD CORNER!
+        </div>
+      </div>
+
+      <!-- Receipt Action Footer -->
+      <div class="p-4 bg-stone-100 border-t border-stone-200 grid grid-cols-3 gap-2">
+        <button onclick="window.print()" class="py-2.5 px-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-print"></i> Print
+        </button>
+        <button onclick="downloadReceiptTxt()" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-download"></i> Save Slip
+        </button>
+        <button onclick="copyReceiptText()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-stone-200 border border-stone-300 text-stone-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-regular fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER MENU MANAGER MODAL ==================== -->
+  <div id="ownerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-brand-card border border-stone-700 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-stone-800 bg-brand-dark flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-lg">Owner Menu Manager — Alok Food Corner</h3>
+            <p class="text-xs text-stone-400">Add new dishes or update Half/Full prices live (saved in your browser)</p>
+          </div>
+        </div>
+        <button onclick="toggleOwnerModal()" class="w-9 h-9 rounded-xl bg-brand-elevated hover:bg-stone-700 text-stone-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Add New Dish Form -->
+        <form id="addDishForm" onsubmit="handleAddNewDish(event)" class="p-4 rounded-2xl bg-brand-dark border border-stone-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-amber-400 text-sm uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i> Add New Dish to Menu
+            </h4>
+            <button type="button" onclick="resetMenuToDefault()" class="text-xs text-stone-400 hover:text-red-400 underline cursor-pointer">
+              Reset to Original 26 Dishes
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Dish Name *</label>
+              <input id="newDishName" type="text" required placeholder="e.g., Tandoori Paneer Momos" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Category *</label>
+              <select id="newDishCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 text-sm text-white focus:border-amber-500 focus:outline-none">
+                <option value="Momos">Momos</option>
+                <option value="Noodles & Rice">Noodles &amp; Rice</option>
+                <option value="Chinese Starters & Snacks">Chinese Starters &amp; Snacks</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Half Plate Price (₹) *</label>
+              <input id="newDishHalf" type="number" min="1" required placeholder="e.g., 70" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Full Plate Price (₹) *</label>
+              <input id="newDishFull" type="number" min="1" required placeholder="e.g., 130" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-stone-400 mb-1">High-Res Photo URL (optional — smart dish photo auto-selected if blank)</label>
+              <input id="newDishImage" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-card border border-stone-700 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm transition-colors cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i> Publish Dish Live
+          </button>
+        </form>
+
+        <!-- Quick Price Editor Table -->
+        <div>
+          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Quick Edit Existing Dish Prices (₹)</h4>
+          <div id="ownerMenuTable" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * Curated High-Resolution Unsplash Food Photography mapped cleanly to each dish style.
+     * Every image also features an automatic styled SVG Dish Card fallback on error so 0 broken images ever appear.
+     */
+    const DISH_PHOTOS = {
+      steamMomos: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=800&q=85",
+      steamPaneerMomos: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=85",
+      friedMomos: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=85",
+      chilliMomos: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=85",
+      creamyMomos: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=85",
+      achariMomos: "https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=800&q=85",
+      kurkureMomos: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=85",
+      chowmein: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=85",
+      garlicChowmein: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=85",
+      singapuriChowmein: "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=85",
+      chilliPotato: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=85",
+      honeyChilliPotato: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=85",
+      frenchFries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=85",
+      chilliPaneer: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=85",
+      vegSoup: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=85",
+      manchurianGravy: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=85",
+      manchurianDry: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=85",
+      chaapGravy: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=85",
+      chaapDry: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=85",
+      springRoll: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85",
+      friedRice: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85"
+    };
+
+    /**
+     * Exact 26 Menu Items from the uploaded menu card with exact Half and Full prices in INR (₹).
+     */
+    const DEFAULT_MENU_ITEMS = [
+      { id: 1, name: "Steam Veg Momos", category: "Momos", half: 30, full: 60, badge: "Classic", desc: "Soft steamed dumplings stuffed with fresh garden veggies & herbs, served with fiery red chutney.", image: DISH_PHOTOS.steamMomos, visualType: "momos" },
+      { id: 2, name: "Steam Paneer Momos", category: "Momos", half: 40, full: 80, badge: "Popular", desc: "Delicate steamed momos packed with spiced cottage cheese (paneer) and aromatic seasonings.", image: DISH_PHOTOS.steamPaneerMomos, visualType: "momos" },
+      { id: 3, name: "Fried Veg Momos", category: "Momos", half: 40, full: 70, badge: "Crispy", desc: "Golden deep-fried vegetable momos with a satisfying crunch and spicy garlic dip.", image: DISH_PHOTOS.friedMomos, visualType: "momos" },
+      { id: 4, name: "Fried Paneer Momos", category: "Momos", half: 50, full: 90, badge: "Crunchy", desc: "Crispy golden-fried dumplings filled with rich, flavorful paneer stuffing.", image: DISH_PHOTOS.friedMomos, visualType: "momos" },
+      { id: 5, name: "Chilli Veg Momos", category: "Momos", half: 60, full: 110, badge: "Spicy", desc: "Crispy veg momos wok-tossed in spicy Schezwan chilli sauce with diced capsicum & onions.", image: DISH_PHOTOS.chilliMomos, visualType: "momos" },
+      { id: 6, name: "Chilli Paneer Momos", category: "Momos", half: 80, full: 130, badge: "Hot Favorite", desc: "Juicy paneer momos glazed in tangy, fiery Indo-Chinese chilli garlic sauce.", image: DISH_PHOTOS.chilliMomos, visualType: "momos" },
+      { id: 7, name: "Creamy Veg Momos", category: "Momos", half: 70, full: 120, badge: "Rich", desc: "Steamed & tossed veg momos coated in a velvety, herb-infused creamy white sauce.", image: DISH_PHOTOS.creamyMomos, visualType: "momos" },
+      { id: 8, name: "Creamy Paneer Momos", category: "Momos", half: 90, full: 150, badge: "Chef Special", desc: "Melt-in-mouth paneer momos drenched in rich malai cream & mild black pepper seasoning.", image: DISH_PHOTOS.creamyMomos, visualType: "momos" },
+      { id: 9, name: "Achari Veg Momos", category: "Momos", half: 70, full: 120, badge: "Tangy", desc: "Zesty North-Indian pickled spice marinated veg momos bursting with tangy achari flavors.", image: DISH_PHOTOS.achariMomos, visualType: "momos" },
+      { id: 10, name: "Achari Paneer Momos", category: "Momos", half: 90, full: 150, badge: "Zesty", desc: "Soft paneer momos infused with bold, smoky achari masala and served with mint-red dip.", image: DISH_PHOTOS.achariMomos, visualType: "momos" },
+      { id: 11, name: "Kurkure Veg Momos", category: "Momos", half: 50, full: 90, badge: "Extra Crunchy", desc: "Coated in spiced crispy cornflake batter and fried to perfection—super crunchy outside, juicy inside.", image: DISH_PHOTOS.kurkureMomos, visualType: "momos" },
+      { id: 12, name: "Kurkure Paneer Momos", category: "Momos", half: 70, full: 120, badge: "Bestseller", desc: "Alok's signature ultra-crispy kurkure crust around soft spiced paneer filling.", image: DISH_PHOTOS.kurkureMomos, visualType: "momos" },
+      { id: 13, name: "Chowmein", category: "Noodles & Rice", half: 40, full: 70, badge: "Street Classic", desc: "Wok-tossed street-style Hakka noodles with crunchy cabbage, carrots, capsicum & soy.", image: DISH_PHOTOS.chowmein, visualType: "noodles" },
+      { id: 14, name: "Chilly Garlic Chowmein", category: "Noodles & Rice", half: 50, full: 90, badge: "Fiery", desc: "Smoky noodles tossed with roasted garlic, red chilli flakes, and crisp julienned vegetables.", image: DISH_PHOTOS.garlicChowmein, visualType: "noodles" },
+      { id: 15, name: "Singapuri Chowmein", category: "Noodles & Rice", half: 60, full: 110, badge: "Loaded", desc: "Flavor-packed golden Singapuri noodles loaded with veggies, paneer bits & aromatic spices.", image: DISH_PHOTOS.singapuriChowmein, visualType: "noodles" },
+      { id: 16, name: "Chilli Potato", category: "Chinese Starters & Snacks", half: 50, full: 80, badge: "Crispy", desc: "Crispy golden potato fingers tossed in spicy Indo-Chinese chilli garlic sauce & spring onions.", image: DISH_PHOTOS.chilliPotato, visualType: "snacks" },
+      { id: 17, name: "Honey Chilli Potato", category: "Chinese Starters & Snacks", half: 60, full: 100, badge: "Must Try", desc: "Crunchy fried potato strips glazed in sweet honey, fiery chilli sauce & toasted sesame seeds.", image: DISH_PHOTOS.honeyChilliPotato, visualType: "snacks" },
+      { id: 18, name: "French Fries", category: "Chinese Starters & Snacks", half: 30, full: 50, badge: "Snack", desc: "Classic golden, crispy salted potato fries served piping hot with tangy tomato & mayo dip.", image: DISH_PHOTOS.frenchFries, visualType: "snacks" },
+      { id: 19, name: "Chilli Paneer", category: "Chinese Starters & Snacks", half: 100, full: 180, badge: "Signature", desc: "Soft cottage cheese cubes stir-fried with bell peppers, onions, green chillies & dark soy glaze.", image: DISH_PHOTOS.chilliPaneer, visualType: "snacks" },
+      { id: 20, name: "Veg Soup", category: "Chinese Starters & Snacks", half: 40, full: 70, badge: "Hot & Comforting", desc: "Steaming hot vegetable broth seasoned with crushed black pepper, ginger, garlic & fresh veggies.", image: DISH_PHOTOS.vegSoup, visualType: "snacks" },
+      { id: 21, name: "Manchurian Gravy", category: "Chinese Starters & Snacks", half: 50, full: 80, badge: "Saucy", desc: "Soft vegetable Manchurian balls simmered in rich, savory ginger-garlic soy gravy.", image: DISH_PHOTOS.manchurianGravy, visualType: "snacks" },
+      { id: 22, name: "Manchurian Dry", category: "Chinese Starters & Snacks", half: 70, full: 120, badge: "Starter", desc: "Crispy veg Manchurian dumplings wok-tossed in tangy Schezwan-soy glaze and spring onions.", image: DISH_PHOTOS.manchurianDry, visualType: "snacks" },
+      { id: 23, name: "Fried Chaap Gravy", category: "Chinese Starters & Snacks", half: 60, full: 100, badge: "Protein Rich", desc: "Tender fried soya chaap chunks cooked in a bold, spicy Indo-Chinese onion-garlic gravy.", image: DISH_PHOTOS.chaapGravy, visualType: "snacks" },
+      { id: 24, name: "Fried Chaap Dry", category: "Chinese Starters & Snacks", half: 80, full: 140, badge: "Spicy Bite", desc: "Crispy golden soya chaap pieces tossed with bell peppers, chaat masala & fiery chilli sauce.", image: DISH_PHOTOS.chaapDry, visualType: "snacks" },
+      { id: 25, name: "Spring Roll Veg", category: "Chinese Starters & Snacks", half: 30, full: 50, badge: "Crispy Roll", desc: "Golden crunchy pastry rolls stuffed with seasoned stir-fried noodles & veggies, served with red dip.", image: DISH_PHOTOS.springRoll, visualType: "snacks" },
+      { id: 26, name: "Fried Rice", category: "Noodles & Rice", half: 50, full: 100, badge: "Wok Classic", desc: "Fragrant long-grain rice wok-tossed with finely chopped veggies, spring onions & light soy.", image: DISH_PHOTOS.friedRice, visualType: "noodles" }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY_MENU = 'alok_food_corner_menu_v1';
+    const STORAGE_KEY_CART = 'alok_food_corner_cart_v1';
+
+    let menuItems = loadMenuFromStorage();
+    let cart = loadCartFromStorage();
+    let activeCategory = 'all';
+    let searchQuery = '';
+    // Tracks selected plate ('half' or 'full') per dish id
+    let selectedPortions = {};
+    menuItems.forEach(item => {
+      selectedPortions[item.id] = 'half';
+    });
+
+    let lastGeneratedReceiptText = '';
+
+    function loadMenuFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_MENU);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('Could not read saved menu:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
+    }
+
+    function saveMenuToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MENU, JSON.stringify(menuItems));
+      } catch (e) {
+        console.warn('Could not save menu:', e);
+      }
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CART);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Could not read saved cart:', e);
+      }
+      return [];
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+      } catch (e) {
+        console.warn('Could not save cart:', e);
+      }
+    }
+
+    // ==================== IMAGE FALLBACK GENERATOR ====================
+    function handleImageFallback(imgEl, dishName, type = 'momos') {
+      imgEl.onerror = null;
+      const emojiMap = {
+        momos: '🥟',
+        noodles: '🍜',
+        snacks: '🌶️'
+      };
+      const icon = emojiMap[type] || '🍽️';
+      const safeTitle = (dishName || 'Alok Special').replace(/[<>&'"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#29221c"/>
+              <stop offset="50%" stop-color="#1c1714"/>
+              <stop offset="100%" stop-color="#120f0d"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <circle cx="400" cy="245" r="115" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="3"/>
+          <text x="400" y="275" font-size="92" text-anchor="middle">${icon}</text>
+          <text x="400" y="415" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff" text-anchor="middle">${safeTitle}</text>
+          <text x="400" y="458" font-family="Arial, sans-serif" font-size="20" fill="#f59e0b" text-anchor="middle">ALOK FOOD CORNER • FRESHLY PREPARED</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // ==================== RENDER MENU GRID ====================
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const emptyState = document.getElementById('emptyMenuState');
+      const summaryEl = document.getElementById('menuResultsSummary');
+
+      const filtered = menuItems.filter(item => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.desc && item.desc.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      // Update count text
+      if (filtered.length === menuItems.length) {
+        summaryEl.innerHTML = `Showing all <strong class="text-white">${filtered.length}</strong> delicious dishes`;
+      } else {
+        summaryEl.innerHTML = `Showing <strong class="text-amber-400">${filtered.length}</strong> of ${menuItems.length} dishes`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const portion = selectedPortions[item.id] || 'half';
+        const activePrice = portion === 'half' ? item.half : item.full;
+        const inCartQty = getItemCartQuantity(item.id, portion);
+
+        return `
+          <article class="group bg-brand-card hover:bg-[#1e1b18] border border-stone-800/90 hover:border-amber-500/50 rounded-3xl overflow-hidden flex flex-col justify-between shadow-lg hover:shadow-2xl hover:shadow-black/60 transition-all duration-300">
+            <!-- Dish Image Container -->
+            <div>
+              <div class="relative aspect-[16/11] bg-stone-900 overflow-hidden">
+                <img
+                  src="${item.image}"
+                  alt="${item.name} - Alok Food Corner"
+                  loading="lazy"
+                  onerror="handleImageFallback(this, '${item.name.replace(/'/g, "\\'")}', '${item.visualType || 'momos'}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/30 opacity-90"></div>
+
+                <!-- Top Badges -->
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-stone-700/80 text-[11px] font-semibold text-stone-200">
+                    <span class="w-2.5 h-2.5 rounded-xs border border-emerald-400 flex items-center justify-center">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    </span>
+                    ${item.badge || 'Fresh'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-amber-400 border border-amber-500/30">
+                    ${item.category === 'Chinese Starters & Snacks' ? 'Starter' : item.category}
+                  </span>
+                </div>
+
+                <!-- Price Pill Overlay on Image Bottom-Right -->
+                <div class="absolute bottom-2.5 right-3 px-3 py-1 rounded-xl bg-stone-950/90 border border-amber-500/40 backdrop-blur-md shadow">
+                  <span class="text-[10px] uppercase text-stone-400 font-semibold mr-1">${portion}</span>
+                  <span class="text-base sm:text-lg font-extrabold text-amber-400">₹${activePrice}</span>
+                </div>
+              </div>
+
+              <!-- Dish Details -->
+              <div class="p-4 pb-3">
+                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-stone-400 mt-1 line-clamp-2 leading-relaxed">
+                  ${item.desc || 'Freshly prepared at Alok Food Corner with signature sauces.'}
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Half/Full Selector & Add to Order Footer -->
+            <div class="p-4 pt-1 space-y-3">
+              <!-- Half / Full Plate Selector -->
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-brand-dark border border-stone-800">
+                <button
+                  type="button"
+                  onclick="selectDishPortion(${item.id}, 'half')"
+                  class="py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
+                    portion === 'half'
+                      ? 'bg-amber-500 text-stone-950 shadow'
+                      : 'text-stone-400 hover:text-white'
+                  }"
+                >
+                  <span>HALF</span>
+                  <span class="font-extrabold">₹${item.half}</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="selectDishPortion(${item.id}, 'full')"
+                  class="py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
+                    portion === 'full'
+                      ? 'bg-amber-500 text-stone-950 shadow'
+                      : 'text-stone-400 hover:text-white'
+                  }"
+                >
+                  <span>FULL</span>
+                  <span class="font-extrabold">₹${item.full}</span>
+                </button>
+              </div>
+
+              <!-- Add to Cart Button -->
+              <button
+                type="button"
+                onclick="addToCart(${item.id})"
+                class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] ${
+                  inCartQty > 0
+                    ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-brand-elevated hover:bg-amber-500 text-white hover:text-stone-950 border border-stone-700 hover:border-amber-500'
+                }"
+              >
+                <i class="fa-solid ${inCartQty > 0 ? 'fa-cart-plus' : 'fa-plus'}"></i>
+                <span>
+                  ${inCartQty > 0
+                    ? `In Cart (${inCartQty} ${portion.toUpperCase()}) • Add +1`
+                    : `Add ${portion.toUpperCase()} Plate • ₹${activePrice}`}
+                </span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== PORTION, FILTER & SEARCH HANDLERS ====================
+    function selectDishPortion(dishId, portion) {
+      selectedPortions[dishId] = portion;
+      renderMenu();
+    }
+
+    function setAllPortions(portion) {
+      menuItems.forEach(item => {
+        selectedPortions[item.id] = portion;
+      });
+      renderMenu();
+      showToast(`Switched all menu cards to ${portion.toUpperCase()} plate pricing`);
+    }
+
+    function setCategoryFilter(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-cat') === category;
+        if (isMatch) {
+          btn.className = 'cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-amber-500 text-stone-950 shadow-md';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-brand-elevated text-stone-300 hover:text-white border border-stone-700/80';
+        }
+      });
+      renderMenu();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('menuSearchInput');
+      input.value = '';
+      handleSearchInput('');
+      input.focus();
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      setCategoryFilter('all');
+    }
+
+    // ==================== CART LOGIC ====================
+    function getItemCartQuantity(dishId, portion) {
+      const found = cart.find(c => c.dishId === dishId && c.portion === portion);
+      return found ? found.qty : 0;
+    }
+
+    function addToCart(dishId, explicitPortion = null) {
+      const dish = menuItems.find(m => m.id === dishId);
+      if (!dish) return;
+
+      const portion = explicitPortion || selectedPortions[dishId] || 'half';
+      const unitPrice = portion === 'half' ? dish.half : dish.full;
+
+      const existing = cart.find(c => c.dishId === dishId && c.portion === portion);
+      if (existing) {
+        existing.qty += 1;
+        existing.unitPrice = unitPrice;
+      } else {
+        cart.push({
+          key: `${dishId}_${portion}`,
+          dishId: dish.id,
+          name: dish.name,
+          portion,
+          unitPrice,
+          qty: 1
+        });
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+      showToast(`Added ${dish.name} (${portion.toUpperCase()}) — ₹${unitPrice}`);
+    }
+
+    function quickAddCombo() {
+      // Adds Kurkure Paneer Momos (Half ₹70) + Chilli Garlic Chowmein (Half ₹50) + Spring Roll Veg (Half ₹30)
+      addToCart(12, 'half');
+      addToCart(14, 'half');
+      openCartDrawer();
+    }
+
+    function updateCartItemQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+      showToast('Order cart cleared');
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.qty * item.unitPrice), 0);
+
+      // Update badges
+      document.getElementById('headerCartBadge').textContent = totalItems;
+      document.getElementById('cartSubtotalText').textContent = `₹${totalAmount}`;
+      document.getElementById('cartTotalText').textContent = `₹${totalAmount}`;
+
+      // Mobile floating bar
+      const mobileBar = document.getElementById('floatingMobileCart');
+      if (totalItems > 0) {
+        mobileBar.classList.remove('hidden');
+        document.getElementById('mobileCartCount').textContent = `${totalItems} Item${totalItems > 1 ? 's' : ''}`;
+        document.getElementById('mobileCartTotal').textContent = `₹${totalAmount}`;
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      // Render Cart Drawer Items
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartCheckoutFooter');
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-brand-elevated text-stone-500 flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="font-bold text-white text-base mb-1">Your plate is empty</h4>
+            <p class="text-xs text-stone-400 max-w-xs mb-5">
+              Select Half or Full plates from our 26 momos, noodles, and Chinese starters to build your order.
+            </p>
+            <button onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs cursor-pointer">
+              Browse Menu
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-brand-dark border border-stone-800 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-white text-sm truncate">${item.name}</h4>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                item.portion === 'full'
+                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                  : 'bg-stone-800 text-stone-300'
+              }">
+                ${item.portion} Plate
+              </span>
+              <span class="text-xs text-stone-400">₹${item.unitPrice} each</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <!-- Quantity Stepper -->
+            <div class="flex items-center bg-brand-card border border-stone-700 rounded-xl overflow-hidden">
+              <button
+                onclick="updateCartItemQty('${item.key}', -1)"
+                class="w-8 h-8 flex items-center justify-center text-stone-300 hover:bg-stone-800 hover:text-amber-400 font-bold cursor-pointer"
+              >−</button>
+              <span class="w-7 text-center text-xs font-extrabold text-white">${item.qty}</span>
+              <button
+                onclick="updateCartItemQty('${item.key}', 1)"
+                class="w-8 h-8 flex items-center justify-center text-stone-300 hover:bg-stone-800 hover:text-amber-400 font-bold cursor-pointer"
+              >+</button>
+            </div>
+
+            <div class="w-14 text-right font-extrabold text-amber-400 text-sm">
+              ₹${item.qty * item.unitPrice}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    // ==================== RECEIPT GENERATOR ====================
+    function placeOrderAndGenerateReceipt() {
+      if (cart.length === 0) {
+        showToast('Please add at least one dish to your cart first!');
+        return;
+      }
+
+      const customerNameInput = document.getElementById('customerNameInput');
+      const customerName = customerNameInput.value.trim() || 'Valued Guest';
+      const orderType = document.getElementById('orderTypeSelect').value;
+      const note = document.getElementById('customerNoteInput').value.trim();
+
+      const orderId = 'AFC-' + Math.floor(1000 + Math.random() * 9000);
+      const now = new Date();
+      const dateTimeStr = now.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }) + ' • ' + now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      document.getElementById('receiptOrderId').textContent = orderId;
+      document.getElementById('receiptCustomerName').textContent = customerName;
+      document.getElementById('receiptDateTime').textContent = dateTimeStr;
+      document.getElementById('receiptOrderType').textContent = orderType;
+
+      const noteRow = document.getElementById('receiptNoteRow');
+      if (note) {
+        noteRow.classList.remove('hidden');
+        document.getElementById('receiptNoteText').textContent = note;
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      let grandTotal = 0;
+      const itemsHtml = cart.map(item => {
+        const lineTotal = item.qty * item.unitPrice;
+        grandTotal += lineTotal;
+        return `
+          <div class="py-1.5 flex items-start justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-stone-900">${item.name}</span>
+              <span class="ml-1 px-1.5 py-0.5 rounded bg-stone-200 text-stone-800 text-[10px] font-bold uppercase">${item.portion}</span>
+            </div>
+            <div class="text-right shrink-0 text-stone-700">
+              ${item.qty} × ₹${item.unitPrice} = <strong class="text-stone-950">₹${lineTotal}</strong>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('receiptItemsList').innerHTML = itemsHtml;
+      document.getElementById('receiptGrandTotal').textContent = `₹${grandTotal}`;
+
+      // Build plain-text receipt for download/copy
+      const lines = [
+        '========================================',
+        '           ALOK FOOD CORNER             ',
+        '    "Food that makes you say wow..."    ',
+        '========================================',
+        `Order ID : ${orderId}`,
+        `Date     : ${dateTimeStr}`,
+        `Customer : ${customerName}`,
+        `Type     : ${orderType}`,
+        note ? `Note     : ${note}` : null,
+        '----------------------------------------',
+        ...cart.map(i => `${i.name} (${i.portion.toUpperCase()}) x${i.qty} @ ₹${i.unitPrice} = ₹${i.qty * i.unitPrice}`),
+        '----------------------------------------',
+        `GRAND TOTAL : ₹${grandTotal}`,
+        '========================================',
+        'Thank you for ordering at ALOK FOOD CORNER!'
+      ].filter(Boolean);
+      lastGeneratedReceiptText = lines.join('\n');
+
+      closeCartDrawer();
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    function downloadReceiptTxt() {
+      if (!lastGeneratedReceiptText) return;
+      const blob = new Blob([lastGeneratedReceiptText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Alok_Food_Corner_Receipt_${Date.now()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Receipt slip downloaded!');
+    }
+
+    function copyReceiptText() {
+      if (!lastGeneratedReceiptText) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = lastGeneratedReceiptText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Receipt copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy receipt');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== OWNER MENU MANAGER MODE ====================
+    function toggleOwnerModal() {
+      const modal = document.getElementById('ownerModal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        renderOwnerMenuTable();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function renderOwnerMenuTable() {
+      const container = document.getElementById('ownerMenuTable');
+      container.innerHTML = menuItems.map(item => `
+        <div class="p-3 rounded-xl bg-brand-dark border border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p class="font-bold text-white text-sm truncate">${item.name}</p>
+            <p class="text-[11px] text-stone-400">${item.category}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="text-[11px] text-stone-400">Half ₹
+              <input
+                type="number"
+                min="1"
+                value="${item.half}"
+                onchange="updateDishPrice(${item.id}, 'half', this.value)"
+                class="w-16 ml-1 px-2 py-1 rounded-lg bg-brand-card border border-stone-700 text-white font-bold text-xs focus:border-amber-500 focus:outline-none"
+              />
+            </label>
+            <label class="text-[11px] text-stone-400">Full ₹
+              <input
+                type="number"
+                min="1"
+                value="${item.full}"
+                onchange="updateDishPrice(${item.id}, 'full', this.value)"
+                class="w-16 ml-1 px-2 py-1 rounded-lg bg-brand-card border border-stone-700 text-white font-bold text-xs focus:border-amber-500 focus:outline-none"
+              />
+            </label>
+            ${item.id > 26 ? `
+              <button onclick="deleteCustomDish(${item.id})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-950/60 cursor-pointer" title="Delete custom dish">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateDishPrice(dishId, plateType, newValue) {
+      const parsed = parseInt(newValue, 10);
+      if (isNaN(parsed) || parsed <= 0) return;
+
+      const dish = menuItems.find(m => m.id === dishId);
+      if (!dish) return;
+
+      dish[plateType] = parsed;
+      saveMenuToStorage();
+      renderMenu();
+      showToast(`Updated ${dish.name} (${plateType.toUpperCase()}) to ₹${parsed}`);
+    }
+
+    function handleAddNewDish(event) {
+      event.preventDefault();
+      const name = document.getElementById('newDishName').value.trim();
+      const category = document.getElementById('newDishCategory').value;
+      const half = parseInt(document.getElementById('newDishHalf').value, 10);
+      const full = parseInt(document.getElementById('newDishFull').value, 10);
+      const customImage = document.getElementById('newDishImage').value.trim();
+
+      if (!name || isNaN(half) || isNaN(full) || half <= 0 || full <= 0) {
+        showToast('Please enter valid dish name and prices');
+        return;
+      }
+
+      const fallbackPhoto = category === 'Momos'
+        ? DISH_PHOTOS.steamPaneerMomos
+        : category === 'Noodles & Rice'
+          ? DISH_PHOTOS.chowmein
+          : DISH_PHOTOS.chilliPaneer;
+
+      const visualType = category === 'Momos'
+        ? 'momos'
+        : category === 'Noodles & Rice'
+          ? 'noodles'
+          : 'snacks';
+
+      const newId = menuItems.reduce((max, m) => Math.max(max, m.id), 26) + 1;
+      const newDish = {
+        id: newId,
+        name,
+        category,
+        half,
+        full,
+        badge: 'New Arrival',
+        desc: `Freshly added ${name} prepared hot at Alok Food Corner.`,
+        image: customImage || fallbackPhoto,
+        visualType
+      };
+
+      menuItems.unshift(newDish);
+      selectedPortions[newId] = 'half';
+      saveMenuToStorage();
+      renderMenu();
+      renderOwnerMenuTable();
+
+      document.getElementById('addDishForm').reset();
+      showToast(`Published "${name}" to live menu!`);
+    }
+
+    function deleteCustomDish(dishId) {
+      menuItems = menuItems.filter(m => m.id !== dishId);
+      saveMenuToStorage();
+      renderMenu();
+      renderOwnerMenuTable();
+      showToast('Custom dish removed');
+    }
+
+    function resetMenuToDefault() {
+      menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
+      menuItems.forEach(item => {
+        selectedPortions[item.id] = 'half';
+      });
+      saveMenuToStorage();
+      renderMenu();
+      renderOwnerMenuTable();
+      showToast('Menu restored to all 26 original items');
+    }
+
+    // ==================== TOAST HELPER ====================
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-stone-900/95 border border-amber-500/50 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 backdrop-blur-md transition-all duration-300';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-amber-400"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
